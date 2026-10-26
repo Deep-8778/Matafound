@@ -4,7 +4,7 @@ public class Records {
     public String location;
     public String color;
     public int date;
-    public String description;
+    public String[] description;
     public String UF;
 
     //Scores for comparison
