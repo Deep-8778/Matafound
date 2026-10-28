@@ -1,15 +1,38 @@
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 public class Ranking {
-    // Sort all qualified matches by total score.
 
-// Identify the group containing the third-ranked match.
-// This group may include matches below the top three.
+    public static List<Records> rankMatches(Records[] matches) {
 
-// Apply sequential tie-breaking to that boundary group.
+        List<Records> qualified = new ArrayList<>();
 
-// Select the top three matches.
+        // Keep only scores of 65 or higher
+        for (Records item : matches) {
+            if (item != null && item.totalScore >= 65) {
+                qualified.add(item);
+            }
+        }
 
-// Check for any remaining ties within the selected results. (First two might have still been tied)
-// Apply sequential tie-breaking so the returned list is ordered correctly.
+        // Sort highest score first and resolve ties
+        qualified.sort(
+            Comparator
+                .comparingDouble((Records r) -> r.totalScore)
+                .thenComparingDouble(r -> r.ufScore)
+                .thenComparingDouble(r -> r.locationScore)
+                .thenComparingDouble(r -> r.dateScore)
+                .thenComparingDouble(r -> r.descriptionScore)
+                .thenComparingDouble(r -> r.colorScore)
+                .reversed()
+        );
 
-//Return qualified
+        // Return up to three matches
+        return new ArrayList<>(
+            qualified.subList(
+                0, Math.min(3, qualified.size())
+            )
+        );
+    }
 }
