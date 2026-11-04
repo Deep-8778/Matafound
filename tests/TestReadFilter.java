@@ -1,4 +1,3 @@
-
 public class TestReadFilter {
 
     public static void main(String[] args) {

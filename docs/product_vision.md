@@ -1,6 +1,6 @@
 # MataFound Product Vision
 
-MataFound is a lost-and-found matching system
+MataFound is a lost and found matching system
 designed for CSUN students.
 
 The goal is to help students identify possible

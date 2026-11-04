@@ -1,4 +1,3 @@
-
 public class TestScoring {
 
     public static void main(String[] args) {

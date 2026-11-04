@@ -11,7 +11,7 @@
 
 ## Scoring Weights
 
-| Criterion | Weight |
+| Criteria | Weight |
 |---|---:|
 | Location | 30% |
 | Date | 25% |
