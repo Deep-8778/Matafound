@@ -19,7 +19,7 @@ public class TestReadFilter {
 
         // Read found items from CSV
         Records[] foundItems =
-            reader.fileReader("found_items.csv");
+            reader.fileReader("data/found_items.csv");
 
         System.out.println(
             "Total found records: " + foundItems.length

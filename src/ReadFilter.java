@@ -17,26 +17,23 @@ public class ReadFilter {
         try (BufferedReader reader =
                 new BufferedReader(new FileReader(path))) {
 
-            String line;
-            boolean firstLine = true;
 
-            while ((line = reader.readLine()) != null) {
-                if (line.trim().toLowerCase().startsWith("category,")) {
-    continue;
-}
+String line;
 
-                // Skip CSV header
-                if (firstLine) {
-                    firstLine = false;
-                    continue;
-                }
+while ((line = reader.readLine()) != null) {
 
-                if (line.trim().isEmpty()) {
-                    continue;
-                }
+    // Skip empty lines
+    if (line.trim().isEmpty()) {
+        continue;
+    }
 
-                // Split CSV columns
-                String[] fields = line.split(",", -1);
+    // Skip CSV header
+    if (line.trim().toLowerCase().startsWith("category,")) {
+        continue;
+    }
+
+    // Split CSV columns
+    String[] fields = line.split(",", -1);
 
                 if (fields.length != 6) {
                     System.out.println(
