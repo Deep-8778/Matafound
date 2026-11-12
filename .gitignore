@@ -1,2 +1,6 @@
-Code/.DS_Store
+*.class
+target/
+build/
+out/
 .DS_Store
+.vscode/
