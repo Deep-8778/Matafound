@@ -1,6 +1,6 @@
-from src.ReadFilter import ReadFilter
-from src.Scoring import Scoring
-from src.Ranking import Ranking
+from ReadFilter import ReadFilter
+from Scoring import Scoring
+from Ranking import Ranking
 
 
 def main():
@@ -10,8 +10,8 @@ def main():
     # Step 1: Read lost and found reports from CSV files
     reader = ReadFilter()
 
-    lostItems = reader.fileReader("data/lost_reports.csv")
-    foundItems = reader.fileReader("data/found_items.csv")
+    lostItems = reader.fileReader("data/generated_lost_reports.csv")
+    foundItems = reader.fileReader("data/generated_found_reports.csv")
 
     print("Lost reports loaded:", len(lostItems))
     print("Found records loaded:", len(foundItems))
@@ -39,7 +39,7 @@ def main():
         print("Location:", lost.location)
         print("Color:", lost.color)
         print("Date:", lost.date)
-        print("Description:", " ".join(lost.description))
+        print("Description:", lost.description)
         print("Unique Features:", lost.UF)
 
         # Step 4: Filter by category and date
@@ -70,11 +70,12 @@ def main():
                 print("Color:", item.color)
                 print("Date:", item.date)
 
-                print("Description:", " ".join(item.description))
+                print("Description:",  item.description)
 
                 print("Unique Features:", item.UF)
 
                 print(f"Match Score: {item.totalScore:.2f}%")
+                print(f"Description Score: {item.descriptionScore:.2f}")
 
     print("\n=== Matching Complete ===")
 

@@ -1,4 +1,5 @@
 from datetime import date
+from text_similarity import similarity
 
 
 class Scoring:
@@ -118,9 +119,9 @@ class Scoring:
         if not firstWords:
             return 0.0
 
-        matchingWords = len(firstWords.intersection(secondWords))
+        matchingWords = similarity(first.description, second.description)
 
-        return matchingWords / len(firstWords)
+        return matchingWords 
 
     # Exact unique features comparison
     def UF_compare(self, first, second):

@@ -1,5 +1,5 @@
 from datetime import date
-from src.Records import Records
+from Records import Records
 
 
 class ReadFilter:
@@ -44,9 +44,7 @@ class ReadFilter:
 
                         # Description words
                         description = fields[4].strip()
-                        item.description = (
-                            description.split() if description else [""]
-                        )
+                        item.description = description
 
                         item.UF = fields[5].strip()
 
