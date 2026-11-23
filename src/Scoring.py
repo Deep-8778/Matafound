@@ -138,4 +138,6 @@ class Scoring:
         if not firstUF or not secondUF:
             return 0.0
 
-        return 1.0 if firstUF.lower() == secondUF.lower() else 0.0
+        UFscore = similarity(firstUF, secondUF)
+
+        return UFscore
