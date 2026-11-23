@@ -47,33 +47,100 @@ class Scoring:
 
         return matches
 
-    # Exact location comparison
+    
+    # Compare exact and nearby CSUN locations
     def loc_compare(self, first, second):
-
         if first.location is None or second.location is None:
             return 0.0
 
-        location1 = first.location.strip()
-        location2 = second.location.strip()
+        lost_location = first.location.strip().lower()
+        found_location = second.location.strip().lower()
 
-        if not location1 or not location2:
+        if not lost_location or not found_location:
             return 0.0
 
-        return 1.0 if location1.lower() == location2.lower() else 0.0
+        # Manually defined nearby CSUN buildings
+        nearby_pairs = [
+            ("University Library", "Sequoia Hall"),
+            ("University Library", "Bayramian Hall"),
+            ("Sierra Hall", "Jerome Richfield Hall"),
+            ("Sierra Hall", "Manzanita Hall"),
+            ("Jacaranda Hall", "Sagebrush Hall"),
+            ("University Student Union", "Student Recreation Center"),
+            ("Student Recreation Center", "Redwood Hall")
+        ]
 
-    # Exact color comparison
+        nearby = set()
+        for building1, building2 in nearby_pairs:
+            a = building1.lower()
+            b = building2.lower()
+            nearby.add((a, b))
+            nearby.add((b, a))
+
+        locations = [
+            location.strip()
+            for location in lost_location.split("|")
+            if location.strip()
+        ]
+
+        # One known location
+        if len(locations) == 1:
+            return 1.0 if locations[0] == found_location else 0.0
+
+        # Two possible locations
+        if len(locations) == 2:
+            if found_location in locations:
+                return 0.5
+
+            for location in locations:
+                if (location, found_location) in nearby:
+                    return 0.25
+
+            return 0.0
+
+        return 0.0
+
+    
+    # Compare exact colors and light/dark shades
     def color_compare(self, first, second):
-
         if first.color is None or second.color is None:
             return 0.0
 
-        color1 = first.color.strip()
-        color2 = second.color.strip()
+        color1 = " ".join(first.color.strip().lower().split())
+        color2 = " ".join(second.color.strip().lower().split())
 
         if not color1 or not color2:
             return 0.0
 
-        return 1.0 if color1.lower() == color2.lower() else 0.0
+        # Exact match for any color (10 points)
+        if color1 == color2:
+            return 1.0
+
+        base_colors = {"red", "green", "blue", "yellow", "pink"}
+
+        # Same family, different shades (7 points)
+        for color in base_colors:
+            family = {color, "light " + color, "dark " + color}
+            if color1 in family and color2 in family:
+                return 0.7
+
+        # Black matches all approved dark shades (7 points)
+        dark_colors = {"dark " + color for color in base_colors}
+
+        if ((color1 == "black" and color2 in dark_colors)
+                or (color2 == "black" and color1 in dark_colors)):
+            return 0.7
+
+        # White matches all approved light shades (7 points)
+        light_colors = {"light " + color for color in base_colors}
+
+        if ((color1 == "white" and color2 in light_colors)
+                or (color2 == "white" and color1 in light_colors)):
+            return 0.7
+
+        # Unrelated colors
+        return 0.0
+
 
     # Compare dates
     def date_compare(self, first, second):
