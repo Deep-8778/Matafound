@@ -55,8 +55,8 @@ def main():
         print("Location:", item.locationScore)
         print("Color:", item.colorScore)
         print("Date:", item.dateScore)
-        print("Description:", item.descriptionScore)
-        print("Unique Features:", item.ufScore)
+        print(f"Description: {item.descriptionScore:.2f}%")
+        print(f"Unique Features: {item.ufScore:.2f}%")
 
         print(f"TOTAL: {item.totalScore:.2f}%")
 
