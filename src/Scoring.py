@@ -1,5 +1,8 @@
 from datetime import date
-from text_similarity import similarity
+try:
+    from .text_similarity import similarity
+except ImportError:
+    from text_similarity import similarity
 
 
 class Scoring:

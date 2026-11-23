@@ -1,6 +1,11 @@
-from ReadFilter import ReadFilter
-from Scoring import Scoring
-from Ranking import Ranking
+if __package__:
+    from .ReadFilter import ReadFilter
+    from .Scoring import Scoring
+    from .Ranking import Ranking
+else:
+    from ReadFilter import ReadFilter
+    from Scoring import Scoring
+    from Ranking import Ranking
 
 
 def main():
