@@ -79,8 +79,6 @@ def main():
 
                 print("Unique Features:", item.UF)
 
-                print(f"Match Score: {item.totalScore:.2f}%")
-                print(f"Description Score: {item.descriptionScore:.2f}")
 
     print("\n=== Matching Complete ===")
 
