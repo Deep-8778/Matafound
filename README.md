@@ -25,24 +25,25 @@ identifies potential matches using a weighted algorithm.
 | Color | 10% |
 
 ## Project Structure
-- src/ - Java application code
+- src/ - Python application code
 - tests/ - Test files
 - data/ - CSV records
 - docs/ - Project documentation
 
 ## How to Run
 
-Requirements: Java JDK
+Requirements: Python 3
 
 From the Matafound project folder:
 
-    mkdir -p target/classes
-    javac -d target/classes src/*.java tests/*.java
-    java -cp target/classes Main
+    python3 -m src.Main
 
 ## Running Tests
 
-    java -cp target/classes TestMataFound
+    python3 -m tests.TestMataFound
+    python3 -m tests.TestRanking
+    python3 -m tests.TestReadFilter
+    python3 -m tests.TestScoring
 
 ## Team Responsibilities
 

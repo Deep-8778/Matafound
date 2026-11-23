@@ -4,3 +4,8 @@ build/
 out/
 .DS_Store
 .vscode/
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
