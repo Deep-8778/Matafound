@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
 from src.Records import Records
 from src.ReadFilter import ReadFilter
 
@@ -20,7 +26,7 @@ def main():
 
     # Read found items from CSV
     foundItems = reader.fileReader(
-        "data/found_items.csv"
+        "../src/data/found_items.csv"
     )
 
     print("Total found records:", len(foundItems))

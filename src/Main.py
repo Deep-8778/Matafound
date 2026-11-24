@@ -1,6 +1,11 @@
-from ReadFilter import ReadFilter
-from Scoring import Scoring
-from Ranking import Ranking
+if __package__:
+    from .ReadFilter import ReadFilter
+    from .Scoring import Scoring
+    from .Ranking import Ranking
+else:
+    from ReadFilter import ReadFilter
+    from Scoring import Scoring
+    from Ranking import Ranking
 
 
 def main():
@@ -74,8 +79,6 @@ def main():
 
                 print("Unique Features:", item.UF)
 
-                print(f"Match Score: {item.totalScore:.2f}%")
-                print(f"Description Score: {item.descriptionScore:.2f}")
 
     print("\n=== Matching Complete ===")
 

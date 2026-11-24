@@ -1,5 +1,8 @@
 from datetime import date
-from Records import Records
+try:
+    from .Records import Records
+except ImportError:
+    from Records import Records
 
 
 class ReadFilter:
