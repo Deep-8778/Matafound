@@ -84,9 +84,17 @@ class Scoring:
             if location.strip()
         ]
 
+        
         # One known location
         if len(locations) == 1:
-            return 1.0 if locations[0] == found_location else 0.0
+            if locations[0] == found_location:
+                return 1.0  # 30 points
+
+            if (locations[0], found_location) in nearby:
+                return 2.0 / 3.0  # 20 points
+
+            return 0.0
+
 
         # Two possible locations
         if len(locations) == 2:
