@@ -1,9 +1,10 @@
 from datetime import date
+from rapidfuzz.distance import Levenshtein
 try:
     from .text_similarity import similarity
 except ImportError:
     from text_similarity import similarity
-
+    
 
 class Scoring:
 
@@ -138,6 +139,11 @@ class Scoring:
         if not firstUF or not secondUF:
             return 0.0
 
+        #Calculating Levensthein distance and text_embedding model score
+        dist = Levenshtein.distance(firstUF, secondUF)
         UFscore = similarity(firstUF, secondUF)
 
+        if dist <= 2:
+            return 1.0
+        
         return UFscore
