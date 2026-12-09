@@ -1,13 +1,31 @@
-# MataFound Sprint 3 – Python-integrated web UI
+# MataFound web interface
 
-Open the site by running the Python server from the repository root. See `../README_INTEGRATION.md` for the complete setup steps. The required command is:
+The frontend contains the pages students use to report lost and found items and check potential matches. It uses HTML, CSS, and JavaScript, while Python calculates the matching scores through the FastAPI server.
 
-    python3 -m uvicorn api_server:app --host 127.0.0.1 --port 8000
+## Files
 
-Open http://127.0.0.1:8000/ in your browser.
+- `index.html` — page content and forms.
+- `styles.css` — layout, styling, and responsive design.
+- `app.js` — form interactions, CSV imports, saved reports, and API requests.
+- `images/` — homepage illustrations.
+- `data/` — small CSV datasets for testing.
+- `demo.html` — standalone HTML copy of the interface, also using the API for matching.
 
-The original HTML/CSS layout, image assets, forms, CSV imports, and Matches page remain in place. `app.js` sends saved lost and found reports to `/api/matches`; your existing Python `ReadFilter`, `Scoring` (including spaCy), and `Ranking` modules calculate results. Reports remain stored in this browser, not a shared database. This is a local demo without login or protected found-report access.
+## Open the website
 
-Import sample CSVs from the `data/` folder using the controls on the Matches page. Dates may be `YYYYMMDD` or `YYYY-MM-DD`; two uncertain lost-item locations are separated with `|`.
+Start the Python server from the repository root:
 
-Do not open the HTML directly from disk: matching requires the Python API to be running.
+```bash
+source .venv/bin/activate
+python -m uvicorn api_server:app --host 127.0.0.1 --port 8000
+```
+
+Then open **http://127.0.0.1:8000/**. The API must be running to calculate matches.
+
+## Try it
+
+Go to **Matches**, import `data/lost_reports.csv` as lost reports and `data/found_reports.csv` as found reports, then select a lost report. You can also use **Report Lost Item** and **Report Found Item** to add reports manually.
+
+The UI saves reports in the current browser's local storage. It does not sync between computers, provide user accounts, or restrict access to found-report details yet.
+
+See the main `README.md` and `README_INTEGRATION.md` for setup details and the matching process.
