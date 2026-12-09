@@ -501,14 +501,6 @@ function toggleTwoLocations(){twoLocations=!twoLocations;$('two-switch').classLi
 function chooseLocation(c){if(selectedLocations.includes(c))selectedLocations=selectedLocations.filter(x=>x!==c);else if(selectedLocations.length<(kind==='lost'&&twoLocations?2:1))selectedLocations.push(c);renderLocations()}
 function renderLocations(){const max=kind==='lost'&&twoLocations?2:1;$('location-options').innerHTML=buildings.map(c=>`<button type="button" class="location-choice ${selectedLocations.includes(c)?'selected':''}" aria-pressed="${selectedLocations.includes(c)}" ${selectedLocations.length>=max&&!selectedLocations.includes(c)?'disabled':''} onclick="chooseLocation(${JSON.stringify(c).replace(/"/g,'&quot;')})">${safe(c)}</button>`).join('');$('loc-count').textContent=twoLocations&&kind==='lost'?`Select two locations. ${selectedLocations.length} selected.`:`${selectedLocations.length} of 1 selected.`}
 function submitReport(ev){ev.preventDefault();let description=$('report-description').value.trim(),date=$('report-date').value;if(!selectedCategory||!selectedColor||selectedLocations.length!==(twoLocations&&kind==='lost'?2:1)||!date||!description){$('form-error').textContent='Please select the category, color, location, date and enter a description.';$('form-error').classList.add('visible');$('form-error').scrollIntoView({block:'center',behavior:'smooth'});return}let item={id:Date.now(),type:kind,category:selectedCategory,color:selectedColor,locations:[...selectedLocations],date,brand:$('report-brand').value.trim(),description,privateFeatures:$('report-features').value.trim(),createdAt:new Date().toISOString()};let all=storage();all.unshift(item);if(!saveStorage(all))return;lastReport=item;refreshCount();go('results');toast('Report saved')}
-function isNearby(a,b){return nearby.some(pair=>(pair[0]===a&&pair[1]===b)||(pair[1]===a&&pair[0]===b))}
-function locationScore(lost,found){const locs=lost.locations||[],f=found.locations?.[0];if(!f)return 0;if(locs.length===1)return locs[0]===f?30:isNearby(locs[0],f)?20:0;if(locs.length===2)return locs.includes(f)?15:locs.some(l=>isNearby(l,f))?7.5:0;return 0}
-function colorScore(a,b){a=(a||'').toLowerCase();b=(b||'').toLowerCase();if(!a||!b)return 0;if(a===b)return 10;const fam=['red','green','blue','yellow','pink'];for(const c of fam){let values=[c,'light '+c,'dark '+c];if(values.includes(a)&&values.includes(b))return 7}if((a==='black'&&fam.some(c=>b==='dark '+c))||(b==='black'&&fam.some(c=>a==='dark '+c)))return 7;if((a==='white'&&fam.some(c=>b==='light '+c))||(b==='white'&&fam.some(c=>a==='light '+c)))return 7;return 0}
-function dateScore(l,f){const a=new Date(l.date+'T12:00:00'),b=new Date(f.date+'T12:00:00'),days=Math.round((b-a)/86400000);return days<0?0:Math.max(0,25*(1-.05*days))}
-const tokenize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>1);
-function wordSimilarity(a,b){let x=tokenize(a),y=tokenize(b);if(!x.length||!y.length)return 0;const m=new Map(),n=new Map();x.forEach(t=>m.set(t,(m.get(t)||0)+1));y.forEach(t=>n.set(t,(n.get(t)||0)+1));let dot=0,aa=0,bb=0;for(const [k,v] of m){dot+=v*(n.get(k)||0);aa+=v*v}for(const v of n.values())bb+=v*v;return Math.max(0,Math.min(1,dot/Math.sqrt(aa*bb)))}
-function distance(a,b){if(Math.abs(a.length-b.length)>2)return 99;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let row=[i];for(let j=1;j<=b.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=row}return prev[b.length]}
-function matchScore(left,right){const lost=left.type==='lost'?left:right,found=left.type==='found'?left:right;if(lost.category?.toLowerCase()!==found.category?.toLowerCase())return null;if(new Date(found.date)<new Date(lost.date))return null;const loc=locationScore(lost,found),color=colorScore(lost.color,found.color),date=dateScore(lost,found),desc=15*wordSimilarity(lost.description,found.description);const ua=(lost.privateFeatures||'').trim().toLowerCase(),ub=(found.privateFeatures||'').trim().toLowerCase();const uf=!ua||!ub?0:20*(distance(ua,ub)<=2?1:wordSimilarity(ua,ub));return {total:+(loc+color+date+desc+uf).toFixed(2),loc,color,date,desc,uf}}
 function selectResultReport(id){lastReport=storage().find(x=>String(x.id)===String(id))||null;renderResults()}
 function itemSummary(r){return `${r.color||'Unspecified'} ${r.category||'item'}`}
 function reportMarkup(r){
@@ -520,7 +512,9 @@ function reportMarkup(r){
  <div class="source-details"><div><span>Category</span><strong>${safe(r.category)}</strong></div><div><span>Location</span><strong>${safe(loc)}</strong></div><div><span>Date ${r.type==='lost'?'lost':'found'}</span><strong>${safe(r.date)}</strong></div>${r.brand?`<div><span>Brand</span><strong>${safe(r.brand)}</strong></div>`:''}</div>
  <div class="source-description"><span>Description</span><p>${safe(r.description)}</p></div>`;
 }
-function renderResults(){
+let resultRequestNumber=0;
+async function renderResults(){
+ const requestNumber=++resultRequestNumber;
  const all=storage();
  if(lastReport&&!all.some(x=>String(x.id)===String(lastReport.id)))lastReport=null;
  if(!lastReport)lastReport=all.find(x=>x.type==='lost')||all[0]||null;
@@ -534,22 +528,34 @@ function renderResults(){
  }
  source.style.display='block';source.innerHTML=reportMarkup(lastReport);
  picker.innerHTML=`<div class="picker-heading">SELECT A REPORT <span>${all.length} ${all.length===1?'report':'reports'}</span></div><div class="picker-items">${all.map(r=>`<button class="report-chip ${String(lastReport.id)===String(r.id)?'active':''}" type="button" aria-pressed="${String(lastReport.id)===String(r.id)}" onclick="selectResultReport(${JSON.stringify(r.id)})"><span class="chip-type">${r.type==='lost'?'LOST':'FOUND'}</span><strong>${safe(itemSummary(r))}</strong></button>`).join('')}</div>`;
- const opposite=all.filter(r=>String(r.id)!==String(lastReport.id)&&r.type!==lastReport.type);
- const ranked=opposite.map(item=>({item,score:matchScore(lastReport,item)})).filter(x=>x.score&&x.score.total>=65).sort((a,b)=>b.score.total-a.score.total||b.score.uf-a.score.uf||b.score.loc-a.score.loc||b.score.date-a.score.date||b.score.desc-a.score.desc||b.score.color-a.score.color).slice(0,3);
  $('results-heading').textContent='Comparing reports';
  $('results-info').textContent=`Viewing ${lastReport.type==='lost'?'lost':'found'} item: ${itemSummary(lastReport)}.`;
- const caption=document.querySelector('.candidate-heading p');
- if(caption)caption.textContent=`${ranked.length} possible ${ranked.length===1?'match':'matches'} for this ${lastReport.type} report.`;
- if(!ranked.length){
-  grid.innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-search')}</div><h2>No matches found yet</h2><p>Add a ${lastReport.type==='lost'?'found':'lost'} report in the same category or load example reports.</p><button class="btn ghost small" type="button" onclick="startReport('${lastReport.type==='lost'?'found':'lost'}')">Add report ${icons('i-arrow')}</button></div>`;
-  return;
+ grid.innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-search')}</div><h2>Checking possible matches</h2><p>Comparing reports...</p></div>`;
+ try{
+  const response=await fetch('/api/matches',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({selected_id:String(lastReport.id),reports:all})
+  });
+  const body=await response.json();
+  if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Could not calculate matches');
+  if(requestNumber!==resultRequestNumber)return;
+  const ranked=body.matches||[];
+  const caption=document.querySelector('.candidate-heading p');
+  if(caption)caption.textContent=`${ranked.length} possible ${ranked.length===1?'match':'matches'} for this ${lastReport.type} report.`;
+  if(!ranked.length){
+   grid.innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-search')}</div><h2>No matches found yet</h2><p>Add a ${lastReport.type==='lost'?'found':'lost'} report in the same category or load example reports.</p><button class="btn ghost small" type="button" onclick="startReport('${lastReport.type==='lost'?'found':'lost'}')">Add report ${icons('i-arrow')}</button></div>`;
+   return;
+  }
+  grid.innerHTML=ranked.map((item,i)=>{
+   const ico=categories.find(c=>c[0].toLowerCase()===String(item.category).toLowerCase())?.[1]||'i-tag';
+   return `<article class="match-card"><div class="match-top"><span class="match-label">MATCH ${String(i+1).padStart(2,'0')}</span><strong class="score">${Math.round(item.total)}%</strong></div>
+   <div class="match-main"><div class="match-icon">${icons(ico)}</div><div><h3 class="match-title">${safe(itemSummary(item))}</h3><div class="match-details"><strong>${safe((item.locations||[]).join(' or '))}</strong><br>${safe(item.date)}<br>${safe((item.description||'').slice(0,180))}</div></div></div>
+   <div class="score-bar"><span style="width:${Math.min(100,item.total)}%"></span></div></article>`;
+  }).join('');
+ }catch(error){
+  if(requestNumber!==resultRequestNumber)return;
+  grid.innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-search')}</div><h2>Matching service unavailable</h2><p>${safe(error.message)}. Start the Python server using the instructions in README.md.</p></div>`;
  }
- grid.innerHTML=ranked.map(({item,score},i)=>{
-  const ico=categories.find(c=>c[0].toLowerCase()===String(item.category).toLowerCase())?.[1]||'i-tag';
-  return `<article class="match-card"><div class="match-top"><span class="match-label">MATCH ${String(i+1).padStart(2,'0')}</span><strong class="score">${Math.round(score.total)}%</strong></div>
-  <div class="match-main"><div class="match-icon">${icons(ico)}</div><div><h3 class="match-title">${safe(itemSummary(item))}</h3><div class="match-details"><strong>${safe(item.locations.join(' or '))}</strong><br>${safe(item.date)}<br>${safe(item.description.slice(0,180))}</div></div></div>
-  <div class="score-bar"><span style="width:${Math.min(100,score.total)}%"></span></div></article>`;
- }).join('');
 }
 function renderReports(){let all=storage();refreshCount();if(!all.length){$('reports-area').innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-tag')}</div><h2>No reports yet</h2><p>Reports you submit will appear here.</p><button class="btn primary" onclick="startReport('lost')">Report an item ${icons('i-arrow')}</button></div>`;return}$('reports-area').innerHTML=all.map(r=>`<article class="saved-report"><div class="saved-badge">${icons(categories.find(c=>c[0]===r.category)?.[1]||'i-tag')}</div><div class="grow"><div class="saved-title">${safe(r.color)} ${safe(r.category)}</div><div class="saved-meta">${safe(r.locations.join(' or '))} · ${safe(r.date)} · ${r.demo?'Example':r.type==='lost'?'Lost report':'Found report'}</div></div><div class="type">${r.type==='lost'?'LOST':'FOUND'}</div><button class="delete-report" onclick="viewMatch(${r.id})">Matches</button><button class="delete-report" onclick="deleteReport(${r.id})" aria-label="Remove ${safe(r.category)} report">Remove</button></article>`).join('')+`<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:12px 0"><button class="btn ghost small" onclick="loadSamples()">Load example reports</button><button class="btn primary small" onclick="startReport('lost')">New Report ${icons('i-plus')}</button></div>`}
 function viewMatch(id){lastReport=storage().find(x=>x.id===id)||null;go('results')}
