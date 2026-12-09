@@ -8,7 +8,7 @@ MataFound is a lost-and-found matching project for CSUN students. Students can s
 - Improvements to location and color matching, including nearby buildings, two possible lost-item locations, and related color shades.
 - Description similarity using spaCy and unique-feature comparison using spaCy and RapidFuzz.
 - A web interface for submitting reports, importing CSV files, and viewing possible matches.
-- A FastAPI connection that lets the web interface use our existing Python matching code instead of calculating match scores in JavaScript.
+- A FastAPI server that saves submitted reports to CSV files and uses our existing Python matching code rather than a separate JavaScript scoring algorithm.
 - Python tests for the matching, filtering, scoring, and ranking components.
 
 ## Matching rules
@@ -62,9 +62,14 @@ The website must be opened through this Python server for matching to work. Open
 4. Select a lost report. The page displays the top qualifying results returned by Python.
 5. You can also submit a new lost report through **Report Lost Item** and check its matches.
 
-The sample files include black backpacks and silver keys. The larger datasets in `src/data/` can also be imported using the same controls.
+The sample files include black backpacks and silver keys. The larger datasets in `src/data/` can also be imported using the same controls. Reports submitted through the forms, as well as imported reports, are written to CSV files on the Python server. The server reads those saved reports when calculating matches.
 
-To check that the API is running, open **http://127.0.0.1:8000/api/health**.
+To check that the API is running, open **http://127.0.0.1:8000/api/health**. To verify CSV saving, open **http://127.0.0.1:8000/api/reports/counts** or inspect these files after submitting a report:
+
+- `src/data/submitted_lost_reports.csv`
+- `src/data/submitted_found_reports.csv`
+
+The saved files use the six original columns: `category,location,color,date,description,UF`. They are created automatically and are ignored by Git. The original sample datasets are not overwritten.
 
 **Demo video:** The team still needs to add a short working video link here before final submission.
 
@@ -96,6 +101,6 @@ python tests/TestRanking.py
 
 ## Current limitations and COMP 491 plans
 
-The integrated matching workflow works locally, but this is not yet a deployed campus service. Reports are stored in each browser's local storage and sent to Python for comparison; there is no shared database or user login. The current prototype can display found-report details, so protected access and ownership verification are **not yet implemented**.
+The integrated matching workflow works locally, but this is not yet a deployed campus service. New and imported reports are saved to CSV on the local Python server, and the browser also keeps its own report list for the UI. There is no shared database or user login. The current prototype can display found-report details, so protected access and ownership verification are **not yet implemented**.
 
 For COMP 491, we plan to add shared report storage, user authentication, private found-item handling, ownership verification, and further testing with larger datasets. Those features should not be considered completed in this version.

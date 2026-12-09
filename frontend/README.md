@@ -26,6 +26,8 @@ Then open **http://127.0.0.1:8000/**. The API must be running to calculate match
 
 Go to **Matches**, import `data/lost_reports.csv` as lost reports and `data/found_reports.csv` as found reports, then select a lost report. You can also use **Report Lost Item** and **Report Found Item** to add reports manually.
 
-The UI saves reports in the current browser's local storage. It does not sync between computers, provide user accounts, or restrict access to found-report details yet.
+The UI keeps a browser-local copy of reports, and the Python server also saves submitted and imported reports as CSV files. There is no user login or protected access to found-report details yet.
 
 See the main `README.md` and `README_INTEGRATION.md` for setup details and the matching process.
+
+The Python server writes new reports and CSV imports to `../src/data/submitted_lost_reports.csv` and `../src/data/submitted_found_reports.csv`. See `../README_INTEGRATION.md` for details.

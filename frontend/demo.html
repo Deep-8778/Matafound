@@ -500,7 +500,33 @@ function chooseColor(v){selectedColor=v;renderColors()}
 function toggleTwoLocations(){twoLocations=!twoLocations;$('two-switch').classList.toggle('on',twoLocations);$('two-switch').setAttribute('aria-checked',String(twoLocations));if(!twoLocations&&selectedLocations.length>1)selectedLocations=selectedLocations.slice(0,1);renderLocations()}
 function chooseLocation(c){if(selectedLocations.includes(c))selectedLocations=selectedLocations.filter(x=>x!==c);else if(selectedLocations.length<(kind==='lost'&&twoLocations?2:1))selectedLocations.push(c);renderLocations()}
 function renderLocations(){const max=kind==='lost'&&twoLocations?2:1;$('location-options').innerHTML=buildings.map(c=>`<button type="button" class="location-choice ${selectedLocations.includes(c)?'selected':''}" aria-pressed="${selectedLocations.includes(c)}" ${selectedLocations.length>=max&&!selectedLocations.includes(c)?'disabled':''} onclick="chooseLocation(${JSON.stringify(c).replace(/"/g,'&quot;')})">${safe(c)}</button>`).join('');$('loc-count').textContent=twoLocations&&kind==='lost'?`Select two locations. ${selectedLocations.length} selected.`:`${selectedLocations.length} of 1 selected.`}
-function submitReport(ev){ev.preventDefault();let description=$('report-description').value.trim(),date=$('report-date').value;if(!selectedCategory||!selectedColor||selectedLocations.length!==(twoLocations&&kind==='lost'?2:1)||!date||!description){$('form-error').textContent='Please select the category, color, location, date and enter a description.';$('form-error').classList.add('visible');$('form-error').scrollIntoView({block:'center',behavior:'smooth'});return}let item={id:Date.now(),type:kind,category:selectedCategory,color:selectedColor,locations:[...selectedLocations],date,brand:$('report-brand').value.trim(),description,privateFeatures:$('report-features').value.trim(),createdAt:new Date().toISOString()};let all=storage();all.unshift(item);if(!saveStorage(all))return;lastReport=item;refreshCount();go('results');toast('Report saved')}
+let reportSaving = false;
+async function submitReport(ev){
+ ev.preventDefault();
+ if(reportSaving)return;
+ const description=$('report-description').value.trim(),date=$('report-date').value;
+ if(!selectedCategory||!selectedColor||selectedLocations.length!==(twoLocations&&kind==='lost'?2:1)||!date||!description){
+  $('form-error').textContent='Please select the category, color, location, date and enter a description.';
+  $('form-error').classList.add('visible');
+  $('form-error').scrollIntoView({block:'center',behavior:'smooth'});
+  return;
+ }
+ const item={id:Date.now(),type:kind,category:selectedCategory,color:selectedColor,locations:[...selectedLocations],date,brand:$('report-brand').value.trim(),description,privateFeatures:$('report-features').value.trim(),createdAt:new Date().toISOString()};
+ reportSaving=true;
+ try{
+  const response=await fetch('/api/reports',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report:item})
+  });
+  const body=await response.json();
+  if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Could not save report');
+  const all=storage();all.unshift(item);
+  saveStorage(all);lastReport=item;refreshCount();go('results');toast('Report saved to CSV');
+ }catch(error){
+  $('form-error').textContent=`Could not save report: ${error.message}`;
+  $('form-error').classList.add('visible');
+  $('form-error').scrollIntoView({block:'center',behavior:'smooth'});
+ }finally{reportSaving=false}
+}
 function selectResultReport(id){lastReport=storage().find(x=>String(x.id)===String(id))||null;renderResults()}
 function itemSummary(r){return `${r.color||'Unspecified'} ${r.category||'item'}`}
 function reportMarkup(r){
@@ -559,7 +585,20 @@ async function renderResults(){
 }
 function renderReports(){let all=storage();refreshCount();if(!all.length){$('reports-area').innerHTML=`<div class="empty"><div class="empty-icon">${icons('i-tag')}</div><h2>No reports yet</h2><p>Reports you submit will appear here.</p><button class="btn primary" onclick="startReport('lost')">Report an item ${icons('i-arrow')}</button></div>`;return}$('reports-area').innerHTML=all.map(r=>`<article class="saved-report"><div class="saved-badge">${icons(categories.find(c=>c[0]===r.category)?.[1]||'i-tag')}</div><div class="grow"><div class="saved-title">${safe(r.color)} ${safe(r.category)}</div><div class="saved-meta">${safe(r.locations.join(' or '))} · ${safe(r.date)} · ${r.demo?'Example':r.type==='lost'?'Lost report':'Found report'}</div></div><div class="type">${r.type==='lost'?'LOST':'FOUND'}</div><button class="delete-report" onclick="viewMatch(${r.id})">Matches</button><button class="delete-report" onclick="deleteReport(${r.id})" aria-label="Remove ${safe(r.category)} report">Remove</button></article>`).join('')+`<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:12px 0"><button class="btn ghost small" onclick="loadSamples()">Load example reports</button><button class="btn primary small" onclick="startReport('lost')">New Report ${icons('i-plus')}</button></div>`}
 function viewMatch(id){lastReport=storage().find(x=>x.id===id)||null;go('results')}
-function deleteReport(id){if(!saveStorage(storage().filter(x=>x.id!==id)))return;if(lastReport?.id===id)lastReport=null;renderReports();toast('Report removed')}
+async function deleteReport(id){
+ const report=storage().find(x=>String(x.id)===String(id));
+ if(!report)return;
+ try{
+  const response=await fetch('/api/reports/remove',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report})
+  });
+  const body=await response.json();
+  if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Could not remove report');
+  saveStorage(storage().filter(x=>String(x.id)!==String(id)));
+  if(lastReport&&String(lastReport.id)===String(id))lastReport=null;
+  renderReports();toast('Report removed');
+ }catch(error){toast(`Could not remove report: ${error.message}`)}
+}
 function loadSamples(){const existing=storage();let now=Date.now();let samples=[
  {id:now-20,type:'lost',category:'Backpack',color:'Black',locations:['University Library'],date:'2026-11-20',brand:'',description:'black backpack with a front zipper and laptop pocket',privateFeatures:'small NASA sticker inside front pocket',demo:true},
  {id:now-19,type:'found',category:'Backpack',color:'Black',locations:['University Library'],date:'2026-11-20',brand:'',description:'black backpack with a front zipper and laptop pocket',privateFeatures:'small NASA sticker inside front pocket',demo:true},
@@ -609,6 +648,11 @@ async function importCsv(type,input){
    records.push({id:current+i,type,category,color,locations,date,brand:col(row,'brand'),description,privateFeatures:col(row,'uf')||col(row,'unique features'),createdAt:new Date().toISOString(),imported:true});
   }
   if(!records.length)throw new Error('No valid reports in file');
+  const response=await fetch('/api/reports/import',{
+   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({reports:records})
+  });
+  const body=await response.json();
+  if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Could not import reports');
   saveStorage([...records,...storage()]);lastReport=records[0];refreshCount();go('results');
   toast(`${records.length} ${type} ${records.length===1?'report':'reports'} added${skipped?`, ${skipped} skipped`:''}`);
  }catch(e){toast(`Could not import CSV: ${e.message}`)}
