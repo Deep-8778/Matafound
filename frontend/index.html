@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#FBF8F6" />
+<title>MataFound | Campus Lost and Found</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg aria-hidden="true" style="width:0;height:0;position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z" stroke="currentColor" fill="none" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6.5 10h11v10h-11zM9 10V7a3 3 0 0 1 6 0v3M12 14.5V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4h10l8 8-9 9-9-9z" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.5" stroke="currentColor" fill="none" stroke-width="1.6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l2 13H4L6 8Zm3 0V6a3 3 0 0 1 6 0v2" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" fill="none" stroke-width="1.7"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7V5a2 2 0 0 1 2-2h12v5M3 7h18v13H3z" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 12h6v5h-6a2.5 2.5 0 0 1 0-5Z" stroke="currentColor" fill="none" stroke-width="1.7"/></symbol>
+<symbol id="i-keys" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5" stroke="currentColor" fill="none" stroke-width="1.7"/><path d="m11.5 11.5 8 8M15 15l3-3M17 17l3-3" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="i-backpack" viewBox="0 0 24 24"><path d="M8 6V4a4 4 0 0 1 8 0v2M7 7h10a3 3 0 0 1 3 3v11H4V10a3 3 0 0 1 3-3Zm0 8h10v6H7z" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round"/><path d="M4 11H2v8h2m16-8h2v8h-2" stroke="currentColor" fill="none" stroke-width="1.5"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="1.5" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M2 20h20l-2-4H4z" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="m9 3 3 3 3-3 6 3-2 6-3-1v10H8V11l-3 1-2-6z" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 6 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v15" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7z" stroke="currentColor" fill="none" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M4 14v3l5 4h8l4-4v-5a2 2 0 0 0-4 0v-2a2 2 0 0 0-4 0V7a2 2 0 0 0-4 0v6l-2-2a2 2 0 0 0-3 3Z" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<div class="site-shell">
+  <div class="ink-doodles" aria-hidden="true">
+    <svg class="d1" viewBox="0 0 140 140"><circle cx="52" cy="54" r="23"/><circle cx="52" cy="54" r="9"/><path d="M72 67l47 49m-2-16 8-8m-19 1 8-8"/></svg>
+    <svg class="d2" viewBox="0 0 120 170"><rect x="23" y="13" width="75" height="143" rx="13"/><path d="M47 24h26M50 143h20"/></svg>
+    <svg class="d3" viewBox="0 0 150 125"><path d="M15 33h98v76H15zM15 33v-9c0-6 5-10 10-10h82v19M86 54h42v32H86c-9 0-14-6-14-16s5-16 14-16Z"/><circle cx="100" cy="70" r="3"/></svg>
+    <svg class="d4" viewBox="0 0 150 150"><path d="M25 87V62C25 13 127 13 127 62v25"/><rect x="18" y="78" width="24" height="53" rx="9"/><rect x="112" y="78" width="24" height="53" rx="9"/></svg>
+  </div>
+  <header class="header"><div class="container header-inner">
+    <button class="logo" type="button" onclick="go('home')" aria-label="MataFound Home"><span class="brand-pin"><svg><use href="#i-pin"/></svg></span><span class="logo-word">Mata<span>Found</span></span></button>
+    <nav class="nav-links" aria-label="Main navigation"><button class="nav-link active" data-nav="home" onclick="go('home')">Home</button><button class="nav-link" data-nav="lost" onclick="startReport('lost')">Report Lost</button><button class="nav-link" data-nav="found" onclick="startReport('found')">Report Found</button><button class="nav-link" data-nav="results" onclick="go('results')">Matches</button></nav>
+    <button class="my-reports-link" onclick="go('reports')"><svg><use href="#i-tag"/></svg> My Reports <span id="report-count" class="report-count">0</span></button>
+  </div></header>
+  <main>
+    <section class="page active" id="page-home" aria-label="MataFound homepage">
+      <div class="mf-stage">
+        <div class="mf-backdrop" aria-hidden="true">
+          <img class="mf-art mf-library" src="images/library.png" alt="">
+          <img class="mf-art mf-backpack" src="images/backpack.png" alt="">
+          <img class="mf-art mf-headphones" src="images/headphones.png" alt="">
+          <img class="mf-art mf-keys" src="images/keys.png" alt="">
+          <img class="mf-art mf-laptop" src="images/laptop.png" alt="">
+          <img class="mf-art mf-notebook" src="images/notebook.png" alt="">
+          <div class="mf-cream-curve"></div>
+          <div class="mf-red-wave"></div>
+          <div class="mf-dark-wave"></div>
+        </div>
+        <div class="mf-content">
+          <h1 class="mf-title"><span>Mata</span><span>Found</span></h1>
+          <h2 class="mf-heading">Lost or found something on campus?</h2>
+          <p class="mf-subheading">Report it here and check for possible matches.</p>
+          <div class="mf-actions" aria-label="Report an item">
+            <button type="button" class="mf-action mf-action-lost" onclick="startReport('lost')">
+              <svg class="mf-action-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="18" stroke="currentColor" stroke-width="4.5"/><path d="m41 41 16 16" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+              <span class="mf-action-separator" aria-hidden="true"></span>
+              <span class="mf-action-text">Report<br>Lost Item</span>
+              <svg class="mf-action-arrow" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 18h27M20 7l11 11-11 11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="mf-action mf-action-found" onclick="startReport('found')">
+              <svg class="mf-action-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m7 18 25-13 25 13v28L32 59 7 46V18Z" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round"/><path d="m7 18 25 13 25-13M32 31v28M19 12l25 13" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="mf-action-separator" aria-hidden="true"></span>
+              <span class="mf-action-text">Report<br>Found Item</span>
+              <svg class="mf-action-arrow" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M4 18h27M20 7l11 11-11 11" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="mf-features">
+            <div class="mf-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg><span>On Campus</span></div>
+            <div class="mf-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4L3 7Zm0 5 9 4 9-4M3 17l9 4 9-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Simple &amp; Organized</span></div>
+            <div class="mf-feature"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-9 11h7l-1 9 10-12h-8l1-8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Find Matches Faster</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="page-form"><div class="container">
+      <div class="interior-header"><div class="eyebrow">ITEM REPORT</div><h1 id="form-heading">Report a <em>lost item.</em></h1><p id="form-subheading">Enter the details you remember about your item.</p></div>
+      <div class="form-layout"><aside class="sidebar"><div class="side-symbol"><svg><use href="#i-search"/></svg></div><h3 id="sidebar-heading">Lost item<br>details</h3><p id="sidebar-description">Include where you last saw the item and any identifying details.</p><div class="side-points"><div class="side-point"><svg><use href="#i-check"/></svg> Choose an item category</div><div class="side-point"><svg><use href="#i-pin"/></svg> Select a campus location</div><div class="side-point"><svg><use href="#i-lock"/></svg> Add private identifying details</div></div></aside>
+      <div class="form-paper"><div class="progress-area"><span></span><span></span><span></span></div><div class="paper-head"><h2 id="paper-heading">About your lost item</h2><small>REQUIRED FIELDS MARKED *</small></div>
+        <form id="report-form" onsubmit="submitReport(event)" novalidate>
+          <div class="form-section"><label class="form-label">What kind of item is it? <span style="color:#C8102E">*</span></label><span class="form-hint" id="hint-category">Select the closest category.</span><div id="category-options" class="category-grid"></div></div>
+          <div class="form-section"><label class="form-label">What color is it? <span style="color:#C8102E">*</span></label><span class="form-hint" id="hint-color">Choose the closest color.</span><div id="color-options" class="color-options"></div></div>
+          <div class="form-section"><label class="form-label" id="location-heading">Where did you lose it? <span style="color:#C8102E">*</span></label><span class="form-hint" id="hint-location">Select a campus building.</span><div class="two-option" id="two-option"><div><strong>Not sure where you lost it?</strong><small>You can select two locations.</small></div><button type="button" class="switch" id="two-switch" role="switch" aria-checked="false" aria-label="Allow two possible locations" onclick="toggleTwoLocations()"></button></div><div class="location-options" id="location-options"></div><div class="loc-count" id="loc-count">Choose 1 location.</div></div>
+          <div class="form-section row-fields"><div><label class="form-label" for="report-date" id="date-heading">When did you lose it? <span style="color:#C8102E">*</span></label><span class="form-hint" id="hint-date">Select the date.</span><input id="report-date" class="field" type="date" required/></div><div><label class="form-label" for="report-brand">Brand or model <span style="font-size:10px;color:#888">(optional)</span></label><span class="form-hint">Add a brand if known.</span><input id="report-brand" class="field" type="text" maxlength="100" placeholder="e.g. Jansport"/></div></div>
+          <div class="form-section"><label class="form-label" for="report-description">Describe your item <span style="color:#C8102E">*</span></label><span class="form-hint" id="hint-description">Describe the item in a few sentences.</span><textarea id="report-description" class="field textarea" maxlength="600" placeholder="e.g. A dark blue backpack with a small front pocket and black zipper..."></textarea></div>
+          <div class="form-section"><label class="form-label" for="report-features">Unique identifying details <span style="color:#888;font-size:10px">(optional)</span></label><span class="form-hint" id="hint-features">Add a detail that is not publicly visible.</span><textarea id="report-features" class="field textarea" style="min-height:75px" maxlength="400" placeholder="e.g. Small NASA sticker inside the front pocket..."></textarea><div class="private-note"><svg><use href="#i-lock"/></svg><span>Private details are hidden from match cards.</span></div></div>
+          <div class="error" id="form-error" role="alert">Please fill in the required fields.</div>
+          <div class="form-cta"><p>Review your details before submitting.</p><button type="submit" class="btn primary">Save report and view matches <svg><use href="#i-arrow"/></svg></button></div>
+        </form>
+      </div></div>
+    </div></section>
+    <section class="page" id="page-results"><div class="container results-shell">
+      <div class="interior-header"><div class="eyebrow">MATCHES</div><h1>Possible <em>matches.</em></h1><p>See matching reports in one place.</p></div>
+      <div class="results-summary"><div><div class="eyebrow" style="font-size:10px">CAMPUS LOST AND FOUND</div><h2 id="results-heading">Your possible matches</h2><p id="results-info">Choose a report below to view its matches.</p></div></div>
+      <div class="report-picker" id="report-picker" aria-label="Choose a report to compare"></div>
+      <div class="comparison-layout">
+        <section class="selected-report" id="selected-report" aria-label="Report being matched"></section>
+        <section class="candidate-list" aria-label="Possible matching reports">
+          <div class="candidate-heading"><h2>Possible matches</h2><p>Found reports are shown beside the item being compared.</p></div>
+          <div class="results-grid" id="results-grid"></div>
+        </section>
+      </div>
+      <div class="example-controls">
+        <button class="btn ghost small" type="button" onclick="loadSamples()">Load example reports <svg><use href="#i-arrow"/></svg></button>
+        <button class="btn ghost small" type="button" onclick="$('csv-lost').click()">Import lost CSV <svg><use href="#i-plus"/></svg></button>
+        <button class="btn ghost small" type="button" onclick="$('csv-found').click()">Import found CSV <svg><use href="#i-plus"/></svg></button>
+        <input type="file" id="csv-lost" accept=".csv,text/csv" hidden onchange="importCsv('lost',this)" aria-label="Import lost item CSV" />
+        <input type="file" id="csv-found" accept=".csv,text/csv" hidden onchange="importCsv('found',this)" aria-label="Import found item CSV" />
+      </div>
+    </div></section>
+    <section class="page" id="page-reports"><div class="container"><div class="interior-header"><div class="eyebrow">MY REPORTS</div><h1>Your <em>reports.</em></h1><p>View and manage your submitted reports.</p></div><div id="reports-area" class="saved-list"></div></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div class="brand">Mata<span>Found</span></div><div class="footer-note">CSUN Campus Lost &amp; Found</div></div></footer>
+</div>
+<div id="toast" class="toast" role="status">Report saved</div>
+<script src="app.js"></script>
+</body>
+</html>
