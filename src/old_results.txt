@@ -1,0 +1,666 @@
+0.37795165181159973
+=== MataFound Version 0 ===
+Lost reports loaded: 15
+Found records loaded: 250
+
+============================
+Lost Report #1
+============================
+Category: Wallet
+Location: Library
+Color: Black
+Date: 20261020
+Description: black leather wallet
+Unique Features: Red keychain
+
+Eligible candidates: 14
+
+Top Matching Items:
+
+Match #1
+Category: Wallet
+Location: Library
+Color: Black
+Date: 20261021
+Description: black leather wallet
+Unique Features: Red keychain
+Match Score: 98.75%
+Description Score: 15.00
+
+Match #2
+Category: Wallet
+Location: Library
+Color: Black
+Date: 20261020
+Description: black leather wallet with a mark near the clasp
+Unique Features: Red keychain
+Match Score: 97.12%
+Description Score: 12.12
+
+Match #3
+Category: Wallet
+Location: Library
+Color: Black
+Date: 20261020
+Description: black leather wallet with a small scratch on the side
+Unique Features: Red keychain
+Match Score: 95.30%
+Description Score: 10.30
+
+============================
+Lost Report #2
+============================
+Category: Phone
+Location: Student Union
+Color: Blue
+Date: 20261021
+Description: blue iphone with clear case
+Unique Features: Cracked screen
+
+Eligible candidates: 17
+
+Top Matching Items:
+
+Match #1
+Category: Phone
+Location: Student Union
+Color: Blue
+Date: 20261021
+Description: blue iphone with clear case with a mark near the clasp
+Unique Features: Cracked screen
+Match Score: 98.13%
+Description Score: 13.13
+
+Match #2
+Category: Phone
+Location: Student Union
+Color: Blue
+Date: 20261021
+Description: blue iphone with clear case with a small scratch on the side
+Unique Features: Cracked screen
+Match Score: 97.52%
+Description Score: 12.52
+
+Match #3
+Category: Phone
+Location: Student Union
+Color: Blue
+Date: 20261023
+Description: blue iphone with clear case
+Unique Features: Cracked screen
+Match Score: 97.50%
+Description Score: 15.00
+
+============================
+Lost Report #3
+============================
+Category: Keys
+Location: Parking Structure B
+Color: Silver
+Date: 20261022
+Description: three house keys
+Unique Features: Blue keyring
+
+Eligible candidates: 10
+
+Top Matching Items:
+
+Match #1
+Category: Keys
+Location: Parking Structure B
+Color: Silver
+Date: 20261022
+Description: three house keys with a mark near the clasp
+Unique Features: Blue keyring
+Match Score: 97.56%
+Description Score: 12.56
+
+Match #2
+Category: Keys
+Location: Parking Structure B
+Color: Silver
+Date: 20261022
+Description: three house keys found beside the main entrance
+Unique Features: Blue keyring
+Match Score: 97.54%
+Description Score: 12.54
+
+Match #3
+Category: Keys
+Location: Parking Structure B
+Color: Silver
+Date: 20261022
+Description: three house keys with a small scratch on the side
+Unique Features: Blue keyring
+Match Score: 97.38%
+Description Score: 12.38
+
+============================
+Lost Report #4
+============================
+Category: Backpack
+Location: Engineering Building
+Color: Navy
+Date: 20261023
+Description: navy backpack with laptop sleeve
+Unique Features: NASA patch
+
+Eligible candidates: 11
+
+Top Matching Items:
+
+Match #1
+Category: Backpack
+Location: Engineering Building
+Color: Navy
+Date: 20261023
+Description: navy backpack with laptop sleeve with a mark near the clasp
+Unique Features: NASA patch
+Match Score: 98.19%
+Description Score: 13.19
+
+Match #2
+Category: Backpack
+Location: Engineering Building
+Color: Navy
+Date: 20261023
+Description: navy backpack with laptop sleeve with a small scratch on the side
+Unique Features: NASA patch
+Match Score: 97.03%
+Description Score: 12.03
+
+Match #3
+Category: Backpack
+Location: Engineering Building
+Color: Navy
+Date: 20261023
+Description: navy backpack with laptop sleeve found beside the main entrance
+Unique Features: NASA patch
+Match Score: 96.63%
+Description Score: 11.63
+
+============================
+Lost Report #5
+============================
+Category: Water Bottle
+Location: Library
+Color: 
+Date: 20261024
+Description: green metal water bottle
+Unique Features: Dent near bottom
+
+Eligible candidates: 14
+
+Top Matching Items:
+
+Match #1
+Category: Water Bottle
+Location: Library
+Color: Green
+Date: 20261025
+Description: green metal water bottle
+Unique Features: Dent near bottom
+Match Score: 88.75%
+Description Score: 15.00
+
+Match #2
+Category: Water Bottle
+Location: Library
+Color: 
+Date: 20261024
+Description: green metal water bottle with a mark near the clasp
+Unique Features: Dent near bottom
+Match Score: 87.64%
+Description Score: 12.64
+
+Match #3
+Category: Water Bottle
+Location: Library
+Color: 
+Date: 20261024
+Description: green metal water bottle with a small scratch on the side
+Unique Features: Dent near bottom
+Match Score: 87.40%
+Description Score: 12.40
+
+============================
+Lost Report #6
+============================
+Category: Laptop
+Location: Science Building
+Color: Silver
+Date: 20261025
+Description: silver laptop with stickers
+Unique Features: Moon sticker
+
+Eligible candidates: 11
+
+Top Matching Items:
+
+Match #1
+Category: Laptop
+Location: Science Building
+Color: Silver
+Date: 20261025
+Description: silver laptop with stickers with a small scratch on the side
+Unique Features: Moon sticker
+Match Score: 97.72%
+Description Score: 12.72
+
+Match #2
+Category: Laptop
+Location: Science Building
+Color: Silver
+Date: 20261025
+Description: silver laptop with stickers with a mark near the clasp
+Unique Features: Moon sticker
+Match Score: 97.72%
+Description Score: 12.72
+
+Match #3
+Category: Laptop
+Location: Science Building
+Color: Silver
+Date: 20261027
+Description: silver laptop with stickers
+Unique Features: Moon sticker
+Match Score: 97.50%
+Description Score: 15.00
+
+============================
+Lost Report #7
+============================
+Category: Earbuds
+Location: Student Union
+Color: White
+Date: 20261026
+Description: wireless earbuds in charging case
+Unique Features: Small star sticker
+
+Eligible candidates: 11
+
+Top Matching Items:
+
+Match #1
+Category: Earbuds
+Location: Student Union
+Color: White
+Date: 20261026
+Description: wireless earbuds in charging case found beside the main entrance
+Unique Features: Small star sticker
+Match Score: 98.37%
+Description Score: 13.37
+
+Match #2
+Category: Earbuds
+Location: Student Union
+Color: White
+Date: 20261026
+Description: wireless earbuds in charging case with a mark near the clasp
+Unique Features: Small star sticker
+Match Score: 98.26%
+Description Score: 13.26
+
+Match #3
+Category: Earbuds
+Location: Student Union
+Color: White
+Date: 20261026
+Description: wireless earbuds in charging case with a small scratch on the side
+Unique Features: Small star sticker
+Match Score: 97.87%
+Description Score: 12.87
+
+============================
+Lost Report #8
+============================
+Category: Jacket
+Location: Gym
+Color: Gray
+Date: 20261027
+Description: gray hooded jacket
+Unique Features: Name written inside
+
+Eligible candidates: 10
+
+Top Matching Items:
+
+Match #1
+Category: Jacket
+Location: Gym
+Color: Gray
+Date: 20261027
+Description: gray hooded jacket with a mark near the clasp
+Unique Features: Name written inside
+Match Score: 97.57%
+Description Score: 12.57
+
+Match #2
+Category: Jacket
+Location: Gym
+Color: Gray
+Date: 20261027
+Description: gray hooded jacket with a small scratch on the side
+Unique Features: Name written inside
+Match Score: 95.73%
+Description Score: 10.73
+
+Match #3
+Category: Jacket
+Location: Gym
+Color: Gray
+Date: 20261027
+Description: gray hooded jacket found beside the main entrance
+Unique Features: Name written inside
+Match Score: 95.68%
+Description Score: 10.68
+
+============================
+Lost Report #9
+============================
+Category: ID Card
+Location: Library
+Color: White
+Date: 20261020
+Description: student identification card
+Unique Features: 
+
+Eligible candidates: 11
+
+Top Matching Items:
+
+Match #1
+Category: ID Card
+Location: Library
+Color: White
+Date: 20261021
+Description: student identification card
+Unique Features: Blue lanyard
+Match Score: 78.75%
+Description Score: 15.00
+
+Match #2
+Category: ID Card
+Location: Library
+Color: White
+Date: 20261020
+Description: student identification card with a mark near the clasp
+Unique Features: 
+Match Score: 76.81%
+Description Score: 11.81
+
+Match #3
+Category: ID Card
+Location: Library
+Color: White
+Date: 20261020
+Description: student identification card found beside the main entrance
+Unique Features: 
+Match Score: 76.67%
+Description Score: 11.67
+
+============================
+Lost Report #10
+============================
+Category: Umbrella
+Location: Parking Structure A
+Color: Red
+Date: 20261021
+Description: folding red umbrella
+Unique Features: Wooden handle
+
+Eligible candidates: 13
+
+Top Matching Items:
+
+Match #1
+Category: Umbrella
+Location: Parking Structure A
+Color: Red
+Date: 20261021
+Description: folding red umbrella with a mark near the clasp
+Unique Features: Wooden handle
+Match Score: 96.35%
+Description Score: 11.35
+
+Match #2
+Category: Umbrella
+Location: Parking Structure A
+Color: Red
+Date: 20261021
+Description: folding red umbrella with a small scratch on the side
+Unique Features: Wooden handle
+Match Score: 95.67%
+Description Score: 10.67
+
+Match #3
+Category: Umbrella
+Location: Parking Structure A
+Color: Red
+Date: 20261021
+Description: folding red umbrella found beside the main entrance
+Unique Features: Wooden handle
+Match Score: 95.55%
+Description Score: 10.55
+
+============================
+Lost Report #11
+============================
+Category: Calculator
+Location: Engineering Building
+Color: Black
+Date: 20261022
+Description: graphing calculator
+Unique Features: Initials on back
+
+Eligible candidates: 16
+
+Top Matching Items:
+
+Match #1
+Category: Calculator
+Location: Engineering Building
+Color: Black
+Date: 20261025
+Description: graphing calculator
+Unique Features: Initials on back
+Match Score: 96.25%
+Description Score: 15.00
+
+Match #2
+Category: Calculator
+Location: Engineering Building
+Color: Black
+Date: 20261022
+Description: graphing calculator found beside the main entrance
+Unique Features: Initials on back
+Match Score: 94.27%
+Description Score: 9.27
+
+Match #3
+Category: Calculator
+Location: Engineering Building
+Color: Black
+Date: 20261022
+Description: graphing calculator with a mark near the clasp
+Unique Features: Initials on back
+Match Score: 93.79%
+Description Score: 8.79
+
+============================
+Lost Report #12
+============================
+Category: Glasses
+Location: Science Building
+Color: Black
+Date: 20261023
+Description: 
+Unique Features: Case says Optic
+
+Eligible candidates: 13
+
+Top Matching Items:
+
+Match #1
+Category: Glasses
+Location: Science Building
+Color: Black
+Date: 20261023
+Description: 
+Unique Features: Case says Optic
+Match Score: 85.00%
+Description Score: 0.00
+
+Match #2
+Category: Glasses
+Location: Science Building
+Color: Black
+Date: 20261023
+Description: 
+Unique Features: Case says Optic
+Match Score: 85.00%
+Description Score: 0.00
+
+Match #3
+Category: Glasses
+Location: Science Building
+Color: Black
+Date: 20261023
+Description: 
+Unique Features: Case says Optic
+Match Score: 85.00%
+Description Score: 0.00
+
+============================
+Lost Report #13
+============================
+Category: Watch
+Location: Gym
+Color: Gold
+Date: 20261024
+Description: gold wristwatch
+Unique Features: Leather strap
+
+Eligible candidates: 14
+
+Top Matching Items:
+
+Match #1
+Category: Watch
+Location: Gym
+Color: Gold
+Date: 20261025
+Description: gold wristwatch
+Unique Features: Leather strap
+Match Score: 98.75%
+Description Score: 15.00
+
+Match #2
+Category: Watch
+Location: Gym
+Color: Gold
+Date: 20261024
+Description: gold wristwatch with a mark near the clasp
+Unique Features: Leather strap
+Match Score: 94.17%
+Description Score: 9.17
+
+Match #3
+Category: Watch
+Location: Gym
+Color: Gold
+Date: 20261024
+Description: gold wristwatch found beside the main entrance
+Unique Features: Leather strap
+Match Score: 92.97%
+Description Score: 7.97
+
+============================
+Lost Report #14
+============================
+Category: Tablet
+Location: Student Union
+Color: Black
+Date: 20261025
+Description: black tablet with keyboard cover
+Unique Features: Small corner chip
+
+Eligible candidates: 12
+
+Top Matching Items:
+
+Match #1
+Category: Tablet
+Location: Student Union
+Color: Black
+Date: 20261025
+Description: black tablet with keyboard cover with a mark near the clasp
+Unique Features: Small corner chip
+Match Score: 98.21%
+Description Score: 13.21
+
+Match #2
+Category: Tablet
+Location: Student Union
+Color: Black
+Date: 20261025
+Description: black tablet with keyboard cover with a small scratch on the side
+Unique Features: Small corner chip
+Match Score: 98.07%
+Description Score: 13.07
+
+Match #3
+Category: Tablet
+Location: Student Union
+Color: Black
+Date: 20261027
+Description: black tablet with keyboard cover
+Unique Features: Small corner chip
+Match Score: 97.50%
+Description Score: 15.00
+
+============================
+Lost Report #15
+============================
+Category: Book
+Location: Library
+Color: Green
+Date: 20261026
+Description: green hardcover textbook
+Unique Features: Sticky tabs in chapters
+
+Eligible candidates: 14
+
+Top Matching Items:
+
+Match #1
+Category: Book
+Location: Library
+Color: Green
+Date: 20261029
+Description: green hardcover textbook
+Unique Features: Sticky tabs in chapters
+Match Score: 96.25%
+Description Score: 15.00
+
+Match #2
+Category: Book
+Location: Library
+Color: Green
+Date: 20261026
+Description: green hardcover textbook with a mark near the clasp
+Unique Features: Sticky tabs in chapters
+Match Score: 95.10%
+Description Score: 10.10
+
+Match #3
+Category: Book
+Location: Library
+Color: Green
+Date: 20261026
+Description: green hardcover textbook with a small scratch on the side
+Unique Features: Sticky tabs in chapters
+Match Score: 94.75%
+Description Score: 9.75
+
+=== Matching Complete ===
