@@ -9,3 +9,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+src/data/submitted_lost_reports.csv
+src/data/submitted_found_reports.csv
